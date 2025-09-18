@@ -1,5 +1,18 @@
-처음 cmd 명령어 수행
+# 처음 cmd 명령어 수행
 
 1.npm init -y 
 
+# 라이브러리 4개 설치
 2.yarn add express cors openai dotenv
+
+3. git commit 제외목록 만들기
+ - .env 에 openAi api key 변수 만들기
+ - .gitignore 에 commit 제외 파일 추가하기
+
+
+# REST API #
+
+Creat - POST
+Reat - GET
+Update - PUT
+Delete - DELETE
