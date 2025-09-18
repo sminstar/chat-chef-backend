@@ -1,0 +1,9 @@
+
+### commit 제외 목록 ###
+
+# node_modules 폴더 무시
+node_modules/
+
+# 환경 변수 파일 무시(api-key 등)
+.env
+
