@@ -7,8 +7,16 @@ import * as dotenv from "dotenv";
 
 const app = express();
 
+
+//CLIENT_URL 옵션 설정
+const corsOption = {
+  origin: "https://chat-chef-frontend-2025.netlify.app",  
+  credentials: true    
+};
+
 //통신 허용 Frontend URL 설정
-app.use(cors());
+//app.use(cors());//corsOption 매개변수 필요함
+app.use(cors(corsOption));
 
 //frontend(FE) 받은 json 형태의 테이터를 자바스크립트 객체로 파싱하여 사용
 app.use(express.json()); // for parsing application/json
@@ -22,7 +30,7 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
-console.log(process.env.OPENAI_API_KEY);
+// console.log(process.env.OPENAI_API_KEY);
 
 // 챗봇 api설정
 const initialMessage = (ingredientList) => {
@@ -45,17 +53,17 @@ const initialMessage = (ingredientList) => {
 app.post("/recipe", async (req, res) => {
   const { ingredientList } = req.body;//FE에서 요청한 재료목록 데이터
   const messages = initialMessage(ingredientList); 
-  console.log("messages:", messages);
+  // console.log("messages:", messages);
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gpt-4o",
       messages, //key == value 명 동일한 경우 생략 가능
       temperature: 1,
       max_tokens: 4000,
       top_p: 1,
     });
     const data = [...messages, response.choices[0].message];
-    console.log("data", data);
+    // console.log("data", data);
     res.json({ data });
   } catch (error) {
     console.log(error);
@@ -68,7 +76,7 @@ app.post("/message", async (req, res) => {
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gpt-4o",
       messages: [...messages, userMessage],
       temperature: 1,
       max_tokens: 4000,
